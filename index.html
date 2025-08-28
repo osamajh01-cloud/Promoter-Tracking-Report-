@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Project Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .form-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #4facfe;
+        }
+        
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .data-section {
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid #e0e6ed;
+        }
+        
+        .data-header {
+            background: #f8f9ff;
+            padding: 20px;
+            border-bottom: 1px solid #e0e6ed;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .data-header h2 {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .export-btn {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .export-btn:hover {
+            background: #218838;
+        }
+        
+        .data-table {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .entry {
+            background: #f8f9ff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #4facfe;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .entry-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .entry-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .entry-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .detail-item {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .entry-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Weekly Project Report</h1>
+            <p>Submit your project information quickly and easily</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>📝 Submit Project Data</h2>
+                <div class="success-message" id="successMessage">
+                    ✅ Project data submitted successfully!
+                </div>
+                
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label for="projectName">Project Name *</label>
+                        <input type="text" id="projectName" name="projectName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="projectManager">Project Manager Name *</label>
+                        <input type="text" id="projectManager" name="projectManager" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cities">Cities Covered *</label>
+                        <input type="text" id="cities" name="cities" placeholder="e.g., Riyadh, Jeddah, Dammam" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="workingDates">Exact Working Dates *</label>
+                        <input type="text" id="workingDates" name="workingDates" 
+                               placeholder="e.g., 9 Sep, 10 Sep, 11 Sep, 14 Sep" required>
+                        <small style="color: #666; font-size: 0.9rem; display: block; margin-top: 5px;">
+                            Enter all dates when the project will be active (separated by commas)
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promoters">Number of Promoters / Day *</label>
+                        <input type="number" id="promoters" name="promoters" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="supervisors">Number of Supervisors / Day *</label>
+                        <input type="number" id="supervisors" name="supervisors" min="0" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Project Data</button>
+                </form>
+            </div>
+            
+            <div class="data-section">
+                <div class="data-header">
+                    <h2>📊 Submitted Reports</h2>
+                    <button class="export-btn" onclick="exportToCSV()">Export CSV</button>
+                </div>
+                
+                <div class="data-table" id="dataTable">
+                    <div class="empty-state">
+                        No reports submitted yet. Submit your first project report to see it here!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let projectData = [];
+
+        // Google Sheets integration
+        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyN4P70QuHa0dpmwlPk6kSE1KM3EKheknNL7eRYBp9n8tcJPbjXh0Q_BXMS7eupC56u4Q/exec';// You'll replace this
+
+        document.getElementById('projectForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = {
+                id: Date.now(),
+                projectName: formData.get('projectName'),
+                projectManager: formData.get('projectManager'),
+                cities: formData.get('cities'),
+                workingDates: formData.get('workingDates'),
+                promoters: formData.get('promoters'),
+                supervisors: formData.get('supervisors'),
+                submittedAt: new Date().toLocaleString()
+            };
+            
+            // Add to local storage for display
+            projectData.push(data);
+            updateDataTable();
+            
+            // Send to Google Sheets
+            try {
+                if (GOOGLE_SHEETS_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                    await fetch(GOOGLE_SHEETS_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data),
+                        mode: 'no-cors' // Required for Google Apps Script
+                    });
+                    
+                    // Show success message
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.innerHTML = '✅ Project data submitted successfully and saved to Google Sheets!';
+                    successMessage.style.display = 'block';
+                } else {
+                    // Show local success if no Google Sheets URL
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.innerHTML = '✅ Project data submitted successfully! (Local storage only - set up Google Sheets for cloud storage)';
+                    successMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                // Still show success for local storage
+                const successMessage = document.getElementById('successMessage');
+                successMessage.innerHTML = '✅ Project data saved locally! (Check Google Sheets setup if cloud sync needed)';
+                successMessage.style.display = 'block';
+            }
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 4000);
+            
+            // Reset form
+            e.target.reset();
+        });
+
+        function updateDataTable() {
+            const dataTable = document.getElementById('dataTable');
+            
+            if (projectData.length === 0) {
+                dataTable.innerHTML = '<div class="empty-state">No reports submitted yet. Submit your first project report to see it here!</div>';
+                return;
+            }
+            
+            const entriesHTML = projectData.map(data => `
+                <div class="entry">
+                    <div class="entry-header">
+                        <div class="entry-title">${data.projectName}</div>
+                        <div class="entry-date">${data.submittedAt}</div>
+                    </div>
+                    <div class="entry-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Manager:</span> ${data.projectManager}
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cities:</span> ${data.cities}
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Working Dates:</span> ${data.workingDates}
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Promoters/day:</span> ${data.promoters}
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Supervisors/day:</span> ${data.supervisors}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            dataTable.innerHTML = entriesHTML;
+        }
+
+        function exportToCSV() {
+            if (projectData.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            const headers = ['Project Name', 'Project Manager', 'Cities', 'Working Dates', 'Promoters/Day', 'Supervisors/Day', 'Submitted At'];
+            const csvContent = [
+                headers.join(','),
+                ...projectData.map(row => [
+                    `"${row.projectName}"`,
+                    `"${row.projectManager}"`,
+                    `"${row.cities}"`,
+                    `"${row.workingDates}"`,
+                    row.promoters,
+                    row.supervisors,
+                    `"${row.submittedAt}"`
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `project_reports_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Remove the default date setting since we changed to working dates
+        // document.getElementById('kickoffDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
